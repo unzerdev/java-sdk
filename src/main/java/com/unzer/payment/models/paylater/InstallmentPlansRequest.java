@@ -17,6 +17,11 @@ public class InstallmentPlansRequest extends PaylaterPlansRequest {
     }
 
     @Override
+    public String getId() {
+        throw new UnsupportedOperationException("InstallmentPlansRequest has no id");
+    }
+
+    @Override
     public String getUrl() {
         return getUrl(PaylaterPlanType.INSTALLMENT);
     }

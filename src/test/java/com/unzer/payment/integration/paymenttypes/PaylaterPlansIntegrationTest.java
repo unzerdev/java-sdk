@@ -9,6 +9,7 @@ import com.unzer.payment.models.CustomerType;
 import com.unzer.payment.models.paylater.InstallmentPlan;
 import com.unzer.payment.models.paylater.PaylaterPlanType;
 import com.unzer.payment.models.paylater.PaylaterPlansRequest;
+import com.unzer.payment.util.Integration;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
@@ -27,6 +28,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  * {@code defaultPrivateKey} system property / CI secret). Mirrors
  * {@link PaylaterInstallmentTest#testFetchInstallmentPlans()}.
  */
+@Integration
 class PaylaterPlansIntegrationTest extends AbstractPaymentTest {
 
     // 11. Happy path invoice + direct-debit: real plans with non-null secciUrl.

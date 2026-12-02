@@ -42,11 +42,12 @@ public class PaylaterPlansRequest implements Resource {
 
     public String getUrl(PaylaterPlanType type) {
         Objects.requireNonNull(type, "PaylaterPlanType must not be null");
+        Objects.requireNonNull(amount, "amount must not be null");
 
         StringBuilder base = new StringBuilder("/v1/types/")
                 .append(type.getSegment())
                 .append("/plans?amount=")
-                .append(encode(String.valueOf(amount)));
+                .append(encode(amount.toPlainString()));
 
         if (currency != null) {
             base.append("&currency=");

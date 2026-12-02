@@ -109,20 +109,22 @@ class PaylaterPlansTest {
                 request.getUrl(PaylaterPlanType.INVOICE));
     }
 
-    // Null amount is serialized (not dereferenced) so rejection stays API-side, no NPE.
+    // A null amount cannot form a valid request; getUrl rejects it instead of sending the literal
+    // string "null" to the API.
     @Test
-    void null_amount_is_serialized_not_dereferenced() {
+    void null_amount_throws() {
         PaylaterPlansRequest request = new PaylaterPlansRequest(null, null, null, null);
 
-        assertEquals("/v1/types/paylater-invoice/plans?amount=null", request.getUrl(PaylaterPlanType.INVOICE));
+        assertThrows(NullPointerException.class, () -> request.getUrl(PaylaterPlanType.INVOICE));
     }
 
-    // A BigDecimal in positive-exponent notation ("1E+3") must not have its '+' decoded as a space.
+    // A BigDecimal in positive-exponent notation ("1E+3") is emitted in plain (non-exponent) form
+    // via toPlainString, so PAPI receives the numeric value rather than "1E+3".
     @Test
-    void encodes_amount_with_positive_exponent() {
+    void formats_positive_exponent_amount_as_plain_string() {
         PaylaterPlansRequest request = new PaylaterPlansRequest(new BigDecimal("1E+3"), null, null, null);
 
-        assertEquals("/v1/types/paylater-invoice/plans?amount=1E%2B3", request.getUrl(PaylaterPlanType.INVOICE));
+        assertEquals("/v1/types/paylater-invoice/plans?amount=1000", request.getUrl(PaylaterPlanType.INVOICE));
     }
 
     private static Stream<Arguments> topLevelExpectations() {
