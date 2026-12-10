@@ -12,6 +12,7 @@ public class PaymentMethodConfig {
     private String label; // paylater types only.
 
     private Boolean credentialOnFile = null; // card only.
+    private Boolean hideCvc = null; // card only.
     private String exemption; // card only.
 
     private WeroEventDependentPayment eventDependentPayment; // wero only

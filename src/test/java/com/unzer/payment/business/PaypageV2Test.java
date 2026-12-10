@@ -4,8 +4,10 @@ package com.unzer.payment.business;
 import com.github.tomakehurst.wiremock.junit5.WireMockTest;
 import com.unzer.payment.communication.JsonParser;
 import com.unzer.payment.communication.json.JsonMessage;
+import com.unzer.payment.models.paypage.PaymentMethodConfig;
 import com.unzer.payment.models.paypage.PaypagePayment;
 import com.unzer.payment.resources.PaypageV2;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -15,6 +17,7 @@ import java.util.Scanner;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @WireMockTest(httpPort = 8080)
 class PaypageV2Test {
@@ -66,5 +69,30 @@ class PaypageV2Test {
                 Arguments.of(1, getResponse("fetch-response-one-payment.json")),
                 Arguments.of(2, getResponse("fetch-response-with-multiple-payments.json"))
         );
+    }
+
+    @Test
+    void paymentMethodConfigWithHideCvcSerializesCorrectly() {
+        JsonParser parser = new JsonParser();
+
+        // Test: hideCvc = true should serialize
+        PaymentMethodConfig configWithHideCvc = new PaymentMethodConfig(true)
+                .setHideCvc(true);
+        String jsonWithHideCvc = parser.toJson(configWithHideCvc);
+        assertTrue(jsonWithHideCvc.contains("\"hideCvc\": true"),
+                "JSON should contain hideCvc field when set to true");
+
+        // Test: hideCvc = false should serialize
+        PaymentMethodConfig configWithHideCvcFalse = new PaymentMethodConfig(true)
+                .setHideCvc(false);
+        String jsonWithHideCvcFalse = parser.toJson(configWithHideCvcFalse);
+        assertTrue(jsonWithHideCvcFalse.contains("\"hideCvc\": false"),
+                "JSON should contain hideCvc field when set to false");
+
+        // Test: hideCvc = null should not serialize (Gson omits nulls by default)
+        PaymentMethodConfig configWithoutHideCvc = new PaymentMethodConfig(true);
+        String jsonWithoutHideCvc = parser.toJson(configWithoutHideCvc);
+        assertTrue(!jsonWithoutHideCvc.contains("\"hideCvc\""),
+                "JSON should not contain hideCvc field when null");
     }
 }
