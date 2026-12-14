@@ -12,7 +12,8 @@ public class PaymentMethodConfig {
     private String label; // paylater types only.
 
     private Boolean credentialOnFile = null; // card only.
-    private Boolean hideCvc = null; // card only.
+    /** Card only. Set to {@code false} to show an optional CVC field for MOTO (card-not-present) payments. */
+    private Boolean hideCvc = null;
     private String exemption; // card only.
 
     private WeroEventDependentPayment eventDependentPayment; // wero only
