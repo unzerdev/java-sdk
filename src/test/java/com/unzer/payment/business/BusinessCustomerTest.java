@@ -47,6 +47,19 @@ class BusinessCustomerTest extends AbstractPaymentTest {
     }
 
     @Test
+    void testCreateRegisteredBusinessCustomerPersistsCompanyType() throws HttpCommunicationException {
+        Customer businessCustomer = getRegisterdMinimumBusinessCustomer();
+        businessCustomer.getCompanyInfo().setCompanyType(CompanyInfo.CompanyType.COMPANY);
+
+        Customer createdCustomer = getUnzer().createCustomer(businessCustomer);
+        assertNotNull(createdCustomer.getId());
+        assertEquals(CompanyInfo.CompanyType.COMPANY, createdCustomer.getCompanyInfo().getCompanyType());
+
+        Customer fetchedCustomer = getUnzer().fetchCustomer(createdCustomer.getId());
+        assertEquals(CompanyInfo.CompanyType.COMPANY, fetchedCustomer.getCompanyInfo().getCompanyType());
+    }
+
+    @Test
     @Disabled("Bug https://heidelpay.atlassian.net/browse/AHC-1644")
     public void testCreateUnRegisteredBusinessCustomer() throws HttpCommunicationException, ParseException {
         Customer customer = getUnzer().createCustomer(getUnRegisterdMinimumBusinessCustomer());
