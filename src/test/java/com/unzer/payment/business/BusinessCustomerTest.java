@@ -47,16 +47,29 @@ class BusinessCustomerTest extends AbstractPaymentTest {
     }
 
     @Test
-    void testCreateRegisteredBusinessCustomerPersistsCompanyType() throws HttpCommunicationException {
-        Customer businessCustomer = getRegisterdMinimumBusinessCustomer();
-        businessCustomer.getCompanyInfo().setCompanyType(CompanyInfo.CompanyType.COMPANY);
+    void testCreateAndFetchRegisteredBusinessCustomerWithAllFields()
+            throws HttpCommunicationException, ParseException {
+        Customer expected = getRegisterdMaximumBusinessCustomer(generateUuid());
+        expected.getCompanyInfo().setCompanyType(CompanyInfo.CompanyType.COMPANY);
+        expected.getBillingAddress().setCompany("Unzer E-Com GmbH");
 
-        Customer createdCustomer = getUnzer().createCustomer(businessCustomer);
+        Customer createdCustomer = getUnzer().createCustomer(expected);
         assertNotNull(createdCustomer.getId());
-        assertEquals(CompanyInfo.CompanyType.COMPANY, createdCustomer.getCompanyInfo().getCompanyType());
+        assertFullBusinessCustomerEquals(expected, createdCustomer);
 
         Customer fetchedCustomer = getUnzer().fetchCustomer(createdCustomer.getId());
-        assertEquals(CompanyInfo.CompanyType.COMPANY, fetchedCustomer.getCompanyInfo().getCompanyType());
+        assertFullBusinessCustomerEquals(expected, fetchedCustomer);
+    }
+
+    private void assertFullBusinessCustomerEquals(Customer expected, Customer actual) {
+        assertCustomerEquals(expected, actual);
+        assertEquals(expected.getCompany(), actual.getCompany());
+        assertEquals(expected.getSalutation(), actual.getSalutation());
+        assertEquals(expected.getLanguage(), actual.getLanguage());
+        assertEquals(expected.getCompanyInfo().getCompanyType(),
+                actual.getCompanyInfo().getCompanyType());
+        assertEquals(expected.getBillingAddress().getCompany(),
+                actual.getBillingAddress().getCompany());
     }
 
     @Test
