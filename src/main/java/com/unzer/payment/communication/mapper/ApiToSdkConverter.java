@@ -385,6 +385,7 @@ public class ApiToSdkConverter {
             return null;
         }
         JsonCompanyInfo out = new JsonCompanyInfo();
+        out.setCompanyType(src.getCompanyType());
         if (company != null) {
             mapRegisteredCompany(src, out);
         } else {
@@ -437,6 +438,7 @@ public class ApiToSdkConverter {
             return null;
         }
         CompanyInfo out = new CompanyInfo();
+        out.setCompanyType(src.getCompanyType());
         out.setCommercialRegisterNumber(src.getCommercialRegisterNumber());
         if (src.getCommercialSector() != null) {
             out.setCommercialSector(CommercialSector.valueOf(src.getCommercialSector()));
@@ -456,6 +458,9 @@ public class ApiToSdkConverter {
             return false;
         }
         if (src.getFunction() != null) {
+            return false;
+        }
+        if (src.getCompanyType() != null) {
             return false;
         }
         return src.getRegistrationType() == null;
