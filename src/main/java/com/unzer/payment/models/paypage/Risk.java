@@ -13,5 +13,14 @@ public class Risk {
     private Date registrationDate;
     private String customerGroup;
     private Integer confirmedOrders;
-    private double confirmedAmount;
+    private Double confirmedAmount;
+
+    public double getConfirmedAmount() {
+        return confirmedAmount == null ? 0.0 : confirmedAmount;
+    }
+
+    public Risk setConfirmedAmount(double confirmedAmount) {
+        this.confirmedAmount = confirmedAmount;
+        return this;
+    }
 }
