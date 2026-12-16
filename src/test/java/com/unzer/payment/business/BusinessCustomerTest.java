@@ -47,6 +47,32 @@ class BusinessCustomerTest extends AbstractPaymentTest {
     }
 
     @Test
+    void testCreateAndFetchRegisteredBusinessCustomerWithAllFields()
+            throws HttpCommunicationException, ParseException {
+        Customer expected = getRegisterdMaximumBusinessCustomer(generateUuid());
+        expected.getCompanyInfo().setCompanyType(CompanyInfo.CompanyType.COMPANY);
+        expected.getBillingAddress().setCompany("Unzer E-Com GmbH");
+
+        Customer createdCustomer = getUnzer().createCustomer(expected);
+        assertNotNull(createdCustomer.getId());
+        assertFullBusinessCustomerEquals(expected, createdCustomer);
+
+        Customer fetchedCustomer = getUnzer().fetchCustomer(createdCustomer.getId());
+        assertFullBusinessCustomerEquals(expected, fetchedCustomer);
+    }
+
+    private void assertFullBusinessCustomerEquals(Customer expected, Customer actual) {
+        assertCustomerEquals(expected, actual);
+        assertEquals(expected.getCompany(), actual.getCompany());
+        assertEquals(expected.getSalutation(), actual.getSalutation());
+        assertEquals(expected.getLanguage(), actual.getLanguage());
+        assertEquals(expected.getCompanyInfo().getCompanyType(),
+                actual.getCompanyInfo().getCompanyType());
+        assertEquals(expected.getBillingAddress().getCompany(),
+                actual.getBillingAddress().getCompany());
+    }
+
+    @Test
     @Disabled("Bug https://heidelpay.atlassian.net/browse/AHC-1644")
     public void testCreateUnRegisteredBusinessCustomer() throws HttpCommunicationException, ParseException {
         Customer customer = getUnzer().createCustomer(getUnRegisterdMinimumBusinessCustomer());
