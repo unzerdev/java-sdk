@@ -6,12 +6,14 @@ import com.unzer.payment.CompanyInfo.CompanyType;
 import com.unzer.payment.Customer;
 import com.unzer.payment.communication.JsonParser;
 import com.unzer.payment.communication.json.ApiCustomer;
+import com.unzer.payment.communication.json.JsonCompanyInfo;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -59,6 +61,21 @@ class ApiToSdkConverterCompanyInfoTest {
 
         Customer mapped = converter.mapToBusinessObject(apiCustomer, new Customer("", ""));
 
+        assertEquals(companyType, mapped.getCompanyInfo().getCompanyType());
+    }
+
+    @ParameterizedTest
+    @EnumSource(CompanyType.class)
+    void mapsCompanyTypeOnlyResponse(CompanyType companyType) {
+        JsonCompanyInfo src = new JsonCompanyInfo();
+        src.setCompanyType(companyType);
+        ApiCustomer apiCustomer = new ApiCustomer();
+        apiCustomer.setCompanyInfo(src);
+
+        Customer mapped = converter.mapToBusinessObject(apiCustomer, new Customer("", ""));
+
+        assertNotNull(mapped.getCompanyInfo(),
+                "companyType-only response must not collapse to null company info");
         assertEquals(companyType, mapped.getCompanyInfo().getCompanyType());
     }
 
